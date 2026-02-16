@@ -1,0 +1,22 @@
+// Package average calculates the average of several numbers.
+package main
+
+import (
+	"fmt"
+	"head-first-go/chapter-05-arrays/datafile"
+	"log"
+)
+
+func main() {
+	numbers, err := datafile.GetFloats("data.txt")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	var sum float64 = 0
+	for _, number := range numbers {
+		sum += number
+	}
+	sampleCount := float64(len(numbers))
+	fmt.Printf("Average: %.2f\n", sum/sampleCount)
+}
